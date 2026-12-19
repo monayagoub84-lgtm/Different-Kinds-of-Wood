@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Different Kinds of Wood - Student</title><style>
+body{font:16px/1.5 Arial;background:#f5f8f8;color:#20343a;margin:0}main{max-width:850px;margin:auto;padding:16px}.hero{background:#087f87;color:white;padding:22px;border-radius:16px}.card,.q{background:white;border:1px solid #c9e3e4;border-radius:12px;padding:15px;margin:13px 0}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.wood{border:1px solid #c9e3e4;border-radius:10px;overflow:hidden}.wood svg{width:100%;height:95px;display:block}.wood div{padding:10px}label.opt{display:block;background:#f2f8f8;padding:9px;margin:6px 0;border-radius:8px}input[type=text]{width:100%;padding:11px;box-sizing:border-box;margin:5px 0 12px}button{background:#087f87;color:white;border:0;padding:12px 16px;border-radius:8px;margin:5px;cursor:pointer}.muted{color:#52666a;font-size:14px}</style><main>
+<header class="hero"><h1>Different Kinds of Wood</h1><p>Look, learn and test yourself | شاهد وتعلّم واختبر نفسك</p></header>
+<section class="card"><h2>Look and learn | شاهد وتعلّم</h2><p class="muted">Illustrative wood-grain samples, not real identification photographs.</p><div class="gallery">
+<div class="wood"><svg viewBox="0 0 300 95"><rect width="300" height="95" fill="#e9c58d"/><path d="M0 20Q80 0 150 20T300 20M0 50Q80 30 150 50T300 50M0 80Q80 60 150 80T300 80" fill="none" stroke="#a96c32" stroke-width="4"/></svg><div><b>Maple – Hardwood</b><br>Used to make some baseball bats.</div></div>
+<div class="wood"><svg viewBox="0 0 300 95"><rect width="300" height="95" fill="#b97b45"/><path d="M0 18Q80 0 150 18T300 18M0 48Q80 30 150 48T300 48M0 78Q80 60 150 78T300 78" fill="none" stroke="#754323" stroke-width="5"/></svg><div><b>Oak – Hardwood</b><br>Used for furniture and flooring.</div></div>
+<div class="wood"><svg viewBox="0 0 300 95"><rect width="300" height="95" fill="#713b35"/><path d="M0 20Q80 0 150 20T300 20M0 50Q80 30 150 50T300 50M0 80Q80 60 150 80T300 80" fill="none" stroke="#c17b5c" stroke-width="5"/></svg><div><b>Rosewood – Hardwood</b><br>A type of hardwood.</div></div>
+<div class="wood"><svg viewBox="0 0 300 95"><rect width="300" height="95" fill="#c99558"/><path d="M0 20Q80 0 150 20T300 20M0 50Q80 30 150 50T300 50M0 80Q80 60 150 80T300 80" fill="none" stroke="#8a572c" stroke-width="4"/></svg><div><b>Black locust – Hardwood</b><br>Used in fences and floating bridges.</div></div>
+<div class="wood"><svg viewBox="0 0 300 95"><rect width="300" height="95" fill="#efd49b"/><path d="M0 20Q80 30 150 20T300 20M0 50Q80 60 150 50T300 50M0 80Q80 90 150 80T300 80" fill="none" stroke="#c99b52" stroke-width="3"/><ellipse cx="75" cy="35" rx="7" ry="12" fill="#a96c32"/></svg><div><b>Pine – Softwood</b><br>Light and soft.</div></div>
+<div class="wood"><svg viewBox="0 0 300 95"><rect width="300" height="95" fill="#c77b4d"/><path d="M0 20Q80 0 150 20T300 20M0 50Q80 30 150 50T300 50M0 80Q80 60 150 80T300 80" fill="none" stroke="#8e4b35" stroke-width="4"/></svg><div><b>Cedar – Softwood</b><br>Often used outdoors; absorbs less water than some woods.</div></div>
+</div></section>
+<section class="card"><h2>Student information | بيانات الطالب</h2><label>Student name | اسم الطالب</label><input id="name" type="text"><label>Class / Grade | الصف</label><input id="cls" type="text"></section>
+<section class="card"><h2>Assessment | الاختبار (14 marks)</h2><div id="quiz"></div><button onclick="grade()">Submit / إنهاء</button><button onclick="location.reload()">Try again / إعادة</button><div id="result"></div></section>
+<p class="muted">After finishing, download your result JSON and send it to your teacher by WhatsApp. Results are not sent automatically.</p></main>
+<script>
+const qs=[
+["Wood comes from…",["Rocks","Trees","Water"],1],
+["Maple is used to make some…",["Baseball bats","Paper","Bridges"],0],
+["Oak is used for…",["Chopsticks only","Furniture and flooring","Woodchips only"],1],
+["Rosewood is a…",["Softwood","Hardwood","Liquid"],1],
+["Black locust is used in…",["Fences and floating bridges","Paper and pencils","Clothing"],0],
+["Pine is…",["Heavy and hard","Light and soft","Waterproof"],1],
+["Cedar is often used for…",["Outdoor furniture","Baseball bats","Flooring only"],0],
+["Which group contains hardwood examples?",["Oak, maple, cherry","Cedar, pine, redwood","Pine, oak, cedar"],0],
+["Which group contains softwoods?",["Oak, maple, cherry","Cedar, pine, redwood","Maple, pine, oak"],1],
+["Resistant means…",["Easily broken","Not easily harmed or affected","Very heavy"],1],
+["Some wood is heavy and some is light.",["True","False"],0],
+["Pine is heavy and hard.",["True","False"],1],
+["Cedar absorbs less water than some other woods.",["True","False"],0],
+["Wood can make paper, furniture and bridges.",["True","False"],0]];
+const qbox=document.getElementById('quiz');
+qs.forEach((q,i)=>{qbox.insertAdjacentHTML('beforeend',`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].map((v,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${v}</label>`).join('')+`<div id="f${i}"></div></div>`)});
+function grade(){let name=document.getElementById('name').value.trim(),cls=document.getElementById('cls').value.trim();if(!name||!cls){alert('Enter student name and class.');return}let score=0,answers=[];qs.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked'),ok=!!a&&+a.value===q[2];if(ok)score++;answers.push({question:q[0],answer:a?q[1][+a.value]:'Not answered',correctAnswer:q[1][q[2]],isCorrect:ok});document.getElementById('f'+i).textContent=ok?'Correct ✓':'Correct answer: '+q[1][q[2]]});let data={assessment:'Different Kinds of Wood',studentName:name,className:cls,score,total:qs.length,percentage:Math.round(score/qs.length*100),submittedAt:new Date().toISOString(),answers};document.getElementById('result').innerHTML='<h3>Result: '+score+' / 14 ('+data.percentage+'%)</h3><button id="save">Download result file</button>';document.getElementById('save').onclick=()=>{let a=document.createElement('a'),b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='Wood_Result_'+name.replace(/[^a-z0-9]/gi,'_')+'.json';a.click();URL.revokeObjectURL(a.href)}}
+</script></html>
