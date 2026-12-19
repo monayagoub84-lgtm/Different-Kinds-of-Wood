@@ -30,5 +30,25 @@ const qs=[
 ["Wood can make paper, furniture and bridges.",["True","False"],0]];
 const qbox=document.getElementById('quiz');
 qs.forEach((q,i)=>{qbox.insertAdjacentHTML('beforeend',`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].map((v,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${v}</label>`).join('')+`<div id="f${i}"></div></div>`)});
-function grade(){let name=document.getElementById('name').value.trim(),cls=document.getElementById('cls').value.trim();if(!name||!cls){alert('Enter student name and class.');return}let score=0,answers=[];qs.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked'),ok=!!a&&+a.value===q[2];if(ok)score++;answers.push({question:q[0],answer:a?q[1][+a.value]:'Not answered',correctAnswer:q[1][q[2]],isCorrect:ok});document.getElementById('f'+i).textContent=ok?'Correct ✓':'Correct answer: '+q[1][q[2]]});let data={assessment:'Different Kinds of Wood',studentName:name,className:cls,score,total:qs.length,percentage:Math.round(score/qs.length*100),submittedAt:new Date().toISOString(),answers};document.getElementById('result').innerHTML='<h3>Result: '+score+' / 14 ('+data.percentage+'%)</h3><button id="save">Download result file</button>';document.getElementById('save').onclick=()=>{let a=document.createElement('a'),b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='Wood_Result_'+name.replace(/[^a-z0-9]/gi,'_')+'.json';a.click();URL.revokeObjectURL(a.href)}}
+const GOOGLE_SHEETS_WEB_APP_URL = ""; // Paste the deployed Apps Script Web App URL here.
+async function grade(){
+ let name=document.getElementById('name').value.trim(),cls=document.getElementById('cls').value.trim();
+ if(!name||!cls){alert('Enter student name and class.');return}
+ let score=0,answers=[];
+ qs.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked'),ok=!!a&&+a.value===q[2];if(ok)score++;answers.push({question:q[0],answer:a?q[1][+a.value]:'Not answered',correctAnswer:q[1][q[2]],isCorrect:ok});document.getElementById('f'+i).textContent=ok?'Correct ✓':'Correct answer: '+q[1][q[2]]});
+ let data={assessment:'Different Kinds of Wood',studentName:name,className:cls,score,total:qs.length,percentage:Math.round(score/qs.length*100),submittedAt:new Date().toISOString(),answers};
+ document.getElementById('result').innerHTML='<h3>Result: '+score+' / 14 ('+data.percentage+'%)</h3><button id="save">Download result file</button><p id="sendStatus" class="muted"></p>';
+ document.getElementById('save').onclick=()=>{let a=document.createElement('a'),b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='Wood_Result_'+name.replace(/[^a-z0-9]/gi,'_')+'.json';a.click();URL.revokeObjectURL(a.href)};
+ if(GOOGLE_SHEETS_WEB_APP_URL){
+   document.getElementById('sendStatus').textContent='Sending result…';
+   try {
+     await fetch(GOOGLE_SHEETS_WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+     document.getElementById('sendStatus').textContent='تم إرسال طلب النتيجة. لا يمكن تأكيد الحفظ من هذه الصفحة؛ يمكن للمعلمة التحقق من جدول النتائج.';
+   } catch(e) {
+     document.getElementById('sendStatus').textContent='تعذر إرسال النتيجة. نزّل الملف وأرسله للمعلمة يدوياً.';
+   }
+ } else {
+   document.getElementById('sendStatus').textContent='الإرسال التلقائي لم يُفعّل بعد. نزّل ملف النتيجة وأرسله للمعلمة.';
+ }
+}
 </script></html>
